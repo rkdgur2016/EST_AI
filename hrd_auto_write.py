@@ -2,6 +2,7 @@ import time
 from datetime import datetime
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service as ChromeService
+from webdriver_manager.chrome import ChromeDriverManager
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait as wd
 from selenium.webdriver.support import expected_conditions as EC
@@ -18,7 +19,7 @@ def text_input(subject='AI모델링(정형 데이터)__1',  name="임강혁", me
     return class_period, class_time, subject, name, member
 
 # 크롬 드라이버 생성
-driver = webdriver.Chrome('.chromedriver/chromedriver.exe')
+driver = webdriver.Chrome(service=ChromeService(ChromeDriverManager().install()))
 
 driver.get("http://hrd.acorncampus.co.kr/worknet/TLogin.asp")
 print("페이지 로딩 완료")
@@ -30,7 +31,7 @@ start_date = '2025-02-10'
 end_date = '2025-06-24'
 today = datetime.now().strftime("%Y-%m-%d")
 
-diary_path = f'.hrd_diary/{today}.txt'
+diary_path = f'./hrd_diary/{today}.txt'
 
 f = open(diary_path, "r", encoding="UTF-8")
 diary_data = f.readlines()

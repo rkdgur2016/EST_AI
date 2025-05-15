@@ -16,7 +16,7 @@ def text_input(subject='AI모델링(정형 데이터)__1',  name="임강혁", me
     time_table = [9, 10, 11, 13, 14, 15, 16, 17]
     class_time = [f"{str(hour).zfill(2)}:00 ~ {str(hour).zfill(2)}:50" for hour in time_table]
 
-    return class_period, class_time, subject, name, member
+    return class_period, class_time, subject, name, member  
 
 # 크롬 드라이버 생성
 driver = webdriver.Chrome(service=ChromeService(ChromeDriverManager().install()))
